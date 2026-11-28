@@ -1,0 +1,10 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; line-height: 1.6; background:#f4f7fb; color:#263238; padding:20px; }
+header, footer { background:#2c3e50; color:white; text-align:center; padding:25px; border-radius:10px; }
+main { max-width:1000px; margin:20px auto; }
+.card { background:white; margin:18px 0; padding:22px; border-radius:10px; box-shadow:0 3px 12px rgba(0,0,0,.1); transition:.3s; }
+.card:hover { transform:translateY(-4px); }
+.card h2 { color:#2980b9; margin-bottom:10px; }
+.benefit-grid { display:flex; gap:15px; flex-wrap:wrap; }
+.benefit-item { flex:1; min-width:180px; padding:18px; background:#eef6fc; border-radius:8px; text-align:center; }
+@media(max-width:700px){ .benefit-grid{flex-direction:column;} body{padding:10px;} }
