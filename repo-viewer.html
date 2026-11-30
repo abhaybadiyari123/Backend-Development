@@ -1,0 +1,161 @@
+$ErrorActionPreference = 'Stop'
+
+# -------------------------------------------------
+# Configuration – replace only if you change repo/name
+# -------------------------------------------------
+$token = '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'   # your PAT
+$owner = 'abhaybadiyari123'
+$repo  = 'Backend-Development'
+$path  = 'repo-viewer.html'   # file to create/update
+$branch = 'main'
+
+# -------------------------------------------------
+# HTML content (the whole page) – paste exactly as shown
+# -------------------------------------------------
+$content = @'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Backend‑Development Repository Viewer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body {font-family:Arial,Helvetica,sans-serif;margin:0;padding:0;background:#f5f5f5;color:#333;}
+        header {background:#4a90e2;color:#fff;padding:1.5rem;text-align:center;}
+        header a {color:#fff;text-decoration:underline;}
+        .repo-info {margin:1rem auto;max-width:1000px;background:#fff;padding:1rem;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.1);}
+        .repo-info h2 {margin-top:0;}
+        .file-tree {margin-top:1rem;}
+        .file-tree ul {list-style:none;padding-left:1.5rem;}
+        .file-tree li {margin:0.3rem 0;}
+        .file-tree a {color:#0066cc;text-decoration:none;}
+        .file-tree a:hover {text-decoration:underline;}
+        .snippet {background:#eef;margin-top:2rem;padding:1rem;border-radius:6px;}
+        .code-block {background:#272822;color:#f8f8f2;padding:0.5rem;border-radius:4px;overflow-x:auto;}
+        button {margin-top:0.5rem;padding:0.5rem 1rem;background:#4a90e2;color:#fff;border:none;border-radius:4px;cursor:pointer;}
+        button:hover {background:#357ab8;}
+        footer {text-align:center;padding:1rem;font-size:0.9rem;color:#777;margin-top:2rem;}
+    </style>
+</head>
+<body>
+<header>
+    <h1>Backend‑Development Repo Viewer</h1>
+    <p><a href="https://github.com/abhaybadiyari123/Backend-Development" target="_blank">View on GitHub</a> |
+       <a href="https://github.com/abhaybadiyari123/Backend-Development/archive/refs/heads/main.zip" target="_blank">Download ZIP</a></p>
+</header>
+
+<div class="repo-info">
+    <h2>Repository: <code>abhaybadiyari123/Backend-Development</code></h2>
+    <p id="repo-description">Loading description…</p>
+
+    <section class="file-tree"><h3>File Tree (main branch)</h3><div id="tree-container">Loading…</div></section>
+
+    <section class="snippet"><h3>Code Snippet (copy to clipboard)</h3>
+        <pre class="code-block"><code>// Sample snippet – feel free to replace
+function greet(name) {
+    console.log(`Hello, ${name}!`);
+}
+greet('World');</code></pre>
+        <button onclick="copySnippet()">Copy to Clipboard</button>
+    </section>
+
+    <section class="pdf-download"><h3>Download this page as PDF</h3>
+        <button onclick="downloadPDF()">Download PDF</button>
+    </section>
+</div>
+
+<footer>© 2026 – built with Antigravity</footer>
+
+<script>
+    const owner = 'abhaybadiyari123';
+    const repo  = 'Backend-Development';
+    const branch = 'main';
+    const apiBase = 'https://api.github.com';
+
+    // Repo description
+    fetch(`${apiBase}/repos/${owner}/${repo}`)
+        .then(r => r.json())
+        .then(d => document.getElementById('repo-description').textContent = d.description || 'No description.')
+        .catch(() => document.getElementById('repo-description').textContent = 'Failed to load description.');
+
+    // Recursive tree fetch
+    async function fetchTree(p='') {
+        const u = `${apiBase}/repos/${owner}/${repo}/contents/${p}?ref=${branch}`;
+        const r = await fetch(u);
+        if (!r.ok) throw new Error('Tree fetch failed');
+        return r.json();
+    }
+    async function renderTree(container, p='') {
+        const items = await fetchTree(p);
+        const ul = document.createElement('ul');
+        items.sort((a,b)=> (a.type===b.type? a.name.localeCompare(b.name) : (a.type==='dir'? -1 : 1)));
+        for (const it of items) {
+            const li = document.createElement('li');
+            if (it.type==='dir') {
+                li.textContent = '📁 ' + it.name;
+                const sub = document.createElement('div');
+                li.appendChild(sub);
+                await renderTree(sub, it.path);
+            } else {
+                const a = document.createElement('a');
+                a.href = it.html_url; a.target='_blank'; a.textContent = '📄 ' + it.name;
+                li.appendChild(a);
+            }
+            ul.appendChild(li);
+        }
+        container.appendChild(ul);
+    }
+    renderTree(document.getElementById('tree-container')).catch(()=>{
+        document.getElementById('tree-container').textContent='Failed to load file tree.';
+    });
+
+    // Copy snippet
+    function copySnippet() {
+        const code = document.querySelector('.code-block code').innerText;
+        navigator.clipboard.writeText(code).then(()=>alert('Snippet copied!'));
+    }
+
+    // PDF download
+    async function downloadPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        const clone = document.body.cloneNode(true);
+        clone.querySelectorAll('button').forEach(b=>b.remove());
+        await doc.html(clone, {
+            callback: d=>d.save('Backend-Development-repo-viewer.pdf'),
+            x:10,y:10,width:190,windowWidth:650
+        });
+    }
+</script>
+</body>
+</html>
+'@
+
+# -------------------------------------------------
+# Create / update the file via the GitHub Contents API
+# -------------------------------------------------
+$body = @{
+    message = 'Add repo‑viewer page (file tree + snippet + PDF)'
+    content = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($content))
+    branch  = $branch
+} | ConvertTo-Json -Depth 10
+
+Invoke-RestMethod -Method Put `
+    -Uri "https://api.github.com/repos/$owner/$repo/contents/$path" `
+    -Headers @{Authorization = "token $token"; 'User-Agent'='PowerShell'} `
+    -Body $body -ContentType 'application/json' | Out-Null
+
+Write-Host "✅ repo-viewer.html created/updated."
+
+# -------------------------------------------------
+# (Optional) Ensure GitHub Pages is enabled – you may have already done this via the UI
+# -------------------------------------------------
+$pagesBody = @{ source = @{ branch = $branch; path = '/' } } | ConvertTo-Json -Depth 10
+Invoke-RestMethod -Method Put `
+    -Uri "https://api.github.com/repos/$owner/$repo/pages" `
+    -Headers @{Authorization = "token $token"; 'User-Agent'='PowerShell'} `
+    -Body $pagesBody -ContentType 'application/json' | Out-Null
+
+Write-Host "✅ GitHub Pages source set to $branch (root)."
+Write-Host "`nVisit: https://$owner.github.io/$repo/repo-viewer.html"
