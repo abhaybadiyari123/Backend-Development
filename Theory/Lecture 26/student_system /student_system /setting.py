@@ -1,1 +1,0 @@
-SECRET_KEY='lecture26-demo'; DEBUG=True; ROOT_URLCONF='student_system.urls'; ALLOWED_HOSTS=['*']; INSTALLED_APPS=['django.contrib.contenttypes','students']; MIDDLEWARE=[]; DATABASES={'default':{'ENGINE':'django.db.backends.sqlite3','NAME':'db.sqlite3'}}; DEFAULT_AUTO_FIELD='django.db.models.BigAutoField'
