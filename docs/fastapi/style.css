@@ -1,0 +1,13 @@
+/* Minimal clean layout – same as Backend‑Development */
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:system-ui, sans-serif; line-height:1.6; background:#f8f8f8; padding:2rem; }
+header, footer { text-align:center; margin-bottom:2rem; }
+h1 { font-size:2.2rem; }
+.project { background:#fff; padding:1.2rem; margin:1rem 0; border-radius:6px; box-shadow:0 2px 4px rgba(0,0,0,.08); }
+.project h2 { margin-bottom:.4rem; }
+.project .desc { margin-bottom:.8rem; color:#555; }
+code { background:#eee; padding:.2rem .4rem; border-radius:3px; }
+details.code { margin-top:.5rem; }
+details.code summary { cursor:pointer; font-weight:600; }
+footer a { color:#0066cc; text-decoration:none; }
+footer a:hover { text-decoration:underline; }

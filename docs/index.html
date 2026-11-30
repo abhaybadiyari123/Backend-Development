@@ -2,36 +2,61 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Backend Development Portfolio</title>
+  <title>My Projects Portfolio</title>
   <link rel="stylesheet" href="style.css" />
   <script defer src="script.js"></script>
 </head>
 <body>
   <header>
-    <h1>Backend Development Projects</h1>
-    <p>Showcasing experiments, labs and theory work with code snippets.</p>
+    <h1>Abhay’s Backend & API Portfolio</h1>
+    <p>All of my GitHub repositories displayed in one clean page.</p>
   </header>
 
-  <section id="projects">
-    <!-- Example entry – duplicate for each folder you want to showcase -->
-    <article class="project">
-      <h2>Lab – Experiment 5 – JavaScript Basics</h2>
-      <p class="desc">Simple client‑side scripts that demonstrate arrays, objects and functions.</p>
-      <details class="code">
-        <summary>Show code snippets</summary>
-        <pre><code class="language-js">// script.js – basic array demo
-const numbers = [1, 2, 3];
-numbers.forEach(n => console.log(`Number: ${n}`));
-</code></pre>
-        <pre><code class="language-js">// library.js – reusable helper
-export function sum(arr) { return arr.reduce((a, b) => a + b, 0); }
-</code></pre>
-      </details>
+  <section id="repos">
+
+    <!-- ==================== REPO CARD ==================== -->
+    <article class="repo">
+      <h2>Backend-Development</h2>
+      <p class="desc">
+        Experiments, labs and theory work for a backend-development course.
+        Includes JavaScript demos, Express/ FastAPI examples, and a full-stack walkthrough.
+      </p>
+
+      <div class="links">
+        <a href="https://github.com/abhaybadiyari123/Backend-Development" target="_blank">
+          View source on GitHub
+        </a>
+        <a href="https://abhaybadiyari123.github.io/Backend-Development/" target="_blank">
+          Live GitHub-Pages site
+        </a>
+      </div>
     </article>
+
+    <!-- ==================== REPO CARD ==================== -->
+    <article class="repo">
+      <h2>Fast-API-</h2>
+      <p class="desc">
+        A minimal FastAPI project showing a simple GET endpoint and how to structure a small API service.
+      </p>
+
+      <div class="links">
+        <a href="https://github.com/abhaybadiyari123/Fast-Api-" target="_blank">
+          View source on GitHub
+        </a>
+        <a href="https://abhaybadiyari123.github.io/Backend-Development/fastapi/" target="_blank">
+          Live FastAPI demo (inside the same GitHub-Pages site)
+        </a>
+      </div>
+    </article>
+
+    <!-- Add more repository cards here by copying the block above -->
+
   </section>
 
   <footer>
-    <p>© <span id="year"></span> Abhay Singh — <a href="https://github.com/abhaybadiyari123/Backend-Development">GitHub repo</a></p>
+    <p>© <span id="year"></span> Abhay Singh — 
+      <a href="https://github.com/abhaybadiyari123" target="_blank">My GitHub profile</a>
+    </p>
   </footer>
 </body>
 </html>

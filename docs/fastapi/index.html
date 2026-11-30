@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fast API Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Fast‑API Projects</h1>
+    <p>Showcasing API examples, routes and snippets.</p>
+  </header>
+
+  <section id="projects">
+    <article class="project">
+      <h2>Fast‑API Basic Example</h2>
+      <p class="desc">A minimal FastAPI application with a single GET endpoint.</p>
+      <details class="code">
+        <summary>Show code snippet</summary>
+        <pre><code class="language-py">from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/hello")
+async def hello(name: str = "World"):
+    return {"message": f"Hello {name}!"}
+</code></pre>
+      </details>
+    </article>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> Abhay Singh — <a href="https://github.com/abhaybadiyari123/Fast-Api-">GitHub repo</a></p>
+  </footer>
+</body>
+</html>
