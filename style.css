@@ -1,0 +1,18 @@
+body {font-family:Arial,Helvetica,sans-serif;margin:0;padding:0;background:#f5f5f5;color:#333;}
+header {background:#4a90e2;color:white;text-align:center;padding:2rem 0;}
+nav.main-nav{background:#333;padding:0.5rem;}
+nav.main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem;}
+nav.main-nav a{color:#fff;text-decoration:none;}
+nav.main-nav a:hover{text-decoration:underline;}
+main{padding:2rem;max-width:800px;margin:auto;}
+section.repo{background:white;padding:1.5rem;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1);margin-bottom:1.5rem;}
+section.repo h2{margin-top:0;color:#4a90e2;}
+section.repo a{color:#4a90e2;text-decoration:none;}
+section.repo a:hover{text-decoration:underline;}
+section.snippet{background:#eef;margin-top:1.5rem;padding:1rem;border-radius:6px;}
+section.snippet h3{margin-top:0;}
+.code-block{background:#272822;color:#f8f8f2;padding:0.5rem;border-radius:4px;overflow-x:auto;}
+.copy-btn,.pdf-btn{margin-top:0.5rem;padding:0.5rem 1rem;background:#4a90e2;color:#fff;border:none;border-radius:4px;cursor:pointer;}
+.copy-btn:hover,.pdf-btn:hover{background:#357ab8;}
+footer{text-align:center;padding:1rem;font-size:0.9rem;color:#777;}
+@media (max-width:600px){nav.main-nav ul{flex-direction:column;}}
