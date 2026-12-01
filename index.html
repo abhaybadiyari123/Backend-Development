@@ -1,101 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Backend-Development Coursework</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            max-width: 860px;
-            margin: 40px auto;
-            padding: 0 20px;
-            color: #24292f;
-        }
-        h1 {
-            border-bottom: 1px solid #d0d7de;
-            padding-bottom: 0.3em;
-            font-size: 2.25em;
-            font-weight: 600;
-        }
-        h2 {
-            margin-top: 28px;
-            border-bottom: 1px solid #d0d7de;
-            padding-bottom: 0.3em;
-            font-size: 1.5em;
-            font-weight: 600;
-        }
-        ul {
-            padding-left: 2em;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        a {
-            color: #0969da;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        .meta {
-            color: #57606a;
-            font-size: 1.1em;
-            margin-bottom: 20px;
-        }
-        .desc {
-            color: #57606a;
-            font-weight: normal;
-        }
-        .badge {
-            background-color: #f6f8fa;
-            border: 1px solid #d0d7de;
-            border-radius: 6px;
-            padding: 2px 6px;
-            font-size: 12px;
-            color: #24292f;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backend Development Coursework &amp; README PDF Portal – Abhay Singh</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/readme-data.js"></script>
+  <script defer src="assets/portal.js"></script>
 </head>
 <body>
-    <h1>Backend-Development</h1>
-    <p class="meta">Student ID: 590011786</p>
+  <div class="container">
+    <header class="portal-header">
+      <div class="header-top">
+        <div>
+          <h1>Backend Development Coursework &amp; Reports</h1>
+          <div class="student-meta">
+            <span class="meta-pill">👤 Abhay Singh</span>
+            <span class="meta-pill">🎓 SAP ID: 590011786</span>
+            <span class="meta-pill" id="total-count-pill">📚 25 Modules</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="theme-toggle" aria-label="Toggle theme">
+          🌙 Theme
+        </button>
+      </div>
 
-    <h2>Lab Work</h2>
-    <ul>
-        <li><a href="./Lab/README.md"><strong>Lab Overview & Curriculum</strong></a></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Lab/Experiment%201" target="_blank">Experiment 1</a> <span class="desc">– HTML5 Basics (Semantic elements, forms, media, canvas)</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Lab/Experiment%202" target="_blank">Experiment 2</a> <span class="desc">– Cascading Style Sheets (CSS types, selectors, Flexbox, Grid, animations)</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Lab/Experiment%205" target="_blank">Experiment 5</a> <span class="desc">– JavaScript Basics & External Scripts (Modular libraries, DOM manipulation)</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Lab/Experiment%207-8" target="_blank">Experiment 7-8</a> <span class="desc">– ES6 To-Do App (Modern JS classes, arrow functions, event delegation)</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Lab/Experiment%2012" target="_blank">Experiment 12</a> <span class="desc">– Express REST API + EJS (Full CRUD endpoints & template rendering)</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Lab/Experiment%2012B" target="_blank">Experiment 12B</a> <span class="desc">– Sessions and Cookies (User authentication & cookie state)</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Lab/Experiment%2013A" target="_blank">Experiment 13A</a> <span class="desc">– MongoDB with Mongoose (Schemas, queries, and authentication handling)</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Lab/Experiment%2015%20V1" target="_blank">Experiment 15 V1</a> <span class="desc">– Django To-Do App (Django MVT pattern, ORM, and full CRUD operations)</span></li>
-    </ul>
+      <div class="header-actions">
+        <a class="btn btn-dark" href="https://github.com/abhaybadiyari123/Backend-Development" target="_blank" rel="noopener">
+          🐙 GitHub Repository
+        </a>
+        <a class="btn btn-primary" href="report.html?id=root-readme">
+          📄 Course Syllabus &amp; Index
+        </a>
+        <a class="btn btn-success" href="report.html?id=all-readmes&amp;download=1">
+          📥 Download Full Handbook PDF
+        </a>
+        <a class="btn btn-outline" href="report.html?id=all-readmes">
+          📚 View Combined Handbook
+        </a>
+      </div>
+    </header>
 
-    <h2>Theory Work</h2>
-    <ul>
-        <li><a href="./Theory/README.md"><strong>Theory Overview & Curriculum</strong></a></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Theory/Lecture" target="_blank">Lecture</a> <span class="desc">– Express Server Basics & Progressive Tasks</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Theory/Lecture%204" target="_blank">Lecture 4</a> <span class="desc">– REST API Endpoints & Python Scripting</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Theory/Lecture%205" target="_blank">Lecture 5</a> <span class="desc">– FastAPI Student Management API</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Theory/Lecture%206" target="_blank">Lecture 6</a> <span class="desc">– State Management: Cookies, Query Strings & Sessions</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Theory/Lecture%207" target="_blank">Lecture 7</a> <span class="desc">– Frontend Integration & Layouts (Notes App)</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Theory/Lecture%208" target="_blank">Lecture 8</a> <span class="desc">– Framework Comparison: Express (EJS) vs FastAPI (Jinja2)</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Theory/Lecture%2013" target="_blank">Lecture 13</a> <span class="desc">– SQL & MongoDB Integration</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Theory/Lecture%2014" target="_blank">Lecture 14</a> <span class="desc">– Database Normalization & Schema Design (1NF, 2NF, 3NF)</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Theory/Lecture%2015" target="_blank">Lecture 15</a> <span class="desc">– Mongoose and SQLAlchemy ORM Modeling</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Theory/Lecture%2019" target="_blank">Lecture 19</a> <span class="desc">– FastAPI with SQLAlchemy & SQLite Database</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Theory/Lecture%2025" target="_blank">Lecture 25</a> <span class="desc">– Modular Express Application Architecture</span></li>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Theory/Lecture%2026" target="_blank">Lecture 26</a> <span class="desc">– Django Student Management System</span></li>
-    </ul>
+    <div class="info-banner">
+      <strong>Interactive README Reports &amp; 1-Click PDF Export:</strong>
+      Click <strong>📖 README Report</strong> on any card to read the formatted documentation, folder structure, and copyable code snippets, or click <strong>📥 PDF</strong> for an instant A4 PDF download of that README.
+    </div>
 
-    <h2>Exam</h2>
-    <ul>
-        <li><a href="https://github.com/abhaybadiyari123/Backend-Development/tree/main/Exam%201" target="_blank">Exam 1</a> <span class="desc">– Notes App (MongoDB + Express + EJS)</span></li>
-    </ul>
+    <section class="controls-bar" aria-label="Search and filter coursework">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="Search experiments, lectures, READMEs, or technologies (e.g. FastAPI, MongoDB, Django)..."
+            autocomplete="off"
+          />
+        </div>
+        <span class="result-count" id="result-count">Showing 0 of 0 items</span>
+      </div>
+      <div class="filter-pills" id="filter-pills">
+        <button type="button" class="filter-pill active" data-filter="All">All</button>
+        <button type="button" class="filter-pill" data-filter="Overview">Overviews</button>
+        <button type="button" class="filter-pill" data-filter="Lab Work">Lab Work</button>
+        <button type="button" class="filter-pill" data-filter="Theory Work">Theory Work</button>
+        <button type="button" class="filter-pill" data-filter="Assignments &amp; Exams">Assignments &amp; Exams</button>
+        <button type="button" class="filter-pill" data-filter="Live Demos">🚀 Live Demos Only</button>
+      </div>
+    </section>
+
+    <main id="portal-sections"></main>
+
+    <footer class="portal-footer">
+      <p>
+        <strong>Abhay Singh</strong> (SAP ID: 590011786) •
+        <a href="https://github.com/abhaybadiyari123/Backend-Development" target="_blank" rel="noopener">GitHub Repo</a> •
+        <a href="report.html?id=root-readme">Root README</a> •
+        <a href="report.html?id=all-readmes">Combined README Handbook</a>
+      </p>
+    </footer>
+  </div>
 </body>
 </html>

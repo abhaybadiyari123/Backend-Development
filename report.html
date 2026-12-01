@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>README Report – Backend Development</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/readme-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script defer src="assets/report.js"></script>
+</head>
+<body>
+  <div class="report-shell">
+    <nav class="nav-bar no-print" aria-label="Report actions">
+      <div class="nav-bar-group">
+        <a class="btn btn-outline btn-sm" href="index.html">← Back to Coursework Portal</a>
+        <a class="btn btn-dark btn-sm" id="nav-github" href="#" target="_blank" rel="noopener">🐙 GitHub Repo</a>
+        <a class="btn btn-purple btn-sm" id="nav-demo" href="#" target="_blank" rel="noopener" style="display:none;">🚀 Live Demo</a>
+        <a class="btn btn-outline btn-sm" id="nav-raw" href="#" target="_blank" rel="noopener">📄 Raw .md</a>
+      </div>
+      <div class="nav-bar-group">
+        <button type="button" class="btn btn-success btn-sm" id="btn-download-pdf">📥 Download PDF</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-print">🖨️ Print / Save</button>
+      </div>
+    </nav>
+
+    <div class="subdoc-bar no-print" id="subdoc-bar" style="display:none;"></div>
+
+    <article class="report-paper" id="report-content">
+      <p>Loading README report...</p>
+    </article>
+
+    <div class="report-prev-next no-print" id="prev-next-bar"></div>
+  </div>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

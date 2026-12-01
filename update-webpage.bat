@@ -1,11 +1,18 @@
 @echo off
 cd /d "%~dp0"
 echo ==============================================
-echo  Updating GitHub Pages Webpage and Repository
+echo  Rebuilding README Data & Updating GitHub Pages
 echo ==============================================
 echo.
-git add index.html README.md
-git commit -m "Update webpage with all lectures and experiments"
+powershell -ExecutionPolicy Bypass -File "scripts\build_site_data.ps1"
+if errorlevel 1 (
+    echo Failed to rebuild assets\readme-data.js!
+    pause
+    exit /b 1
+)
+echo.
+git add index.html report.html assets\ scripts\build_site_data.ps1 update-webpage.bat README.md
+git commit -m "Update GitHub Pages portal, README viewer, and PDF export"
 echo.
 echo Pushing changes to GitHub...
 git push origin main
