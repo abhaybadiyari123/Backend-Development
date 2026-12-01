@@ -11,7 +11,7 @@ if errorlevel 1 (
     exit /b 1
 )
 echo.
-git add index.html report.html assets\ scripts\build_site_data.ps1 update-webpage.bat README.md
+git add index.html report.html .nojekyll assets\ scripts\build_site_data.ps1 update-webpage.bat README.md
 git commit -m "Update GitHub Pages portal, README viewer, and PDF export"
 echo.
 echo Pushing changes to GitHub...
